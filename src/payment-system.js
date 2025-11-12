@@ -25,18 +25,31 @@ class CreditCardPayment extends Payment{
   }
 
   process() {
-    const lastFour = `****${this.cardNumber.slice(this.cardNumber.length - 4)}`;
-    return `${super.process()} via Credit Card ${lastFour}`;
+    return `${super.process()} via Credit Card ${this.getLastFour()}`;
   }
 
   getDetails() {
-    const lastFour = `****${this.cardNumber.slice(this.cardNumber.length - 4)}`;
-    return `${super.getDetails()} (Card: ${lastFour})`;
+    return `${super.getDetails()} (Card: ${this.getLastFour()})`;
+  }
+
+  getLastFour() {
+    return `****${this.cardNumber.slice(-4)}`
   }
 }
 
-class PayPalPayment {
+class PayPalPayment extends Payment{
+  constructor(amount, recipient, email){
+    super(amount, recipient);
+    this.email = email;
+  }
 
+  process() {
+    return `${super.process()} via PayPal (${this.email})`;
+  }
+
+  getDetails() {
+    return `${super.getDetails()} (PayPal: ${this.email})`;
+  }
 }
 
 const processPayments = (payments) => {

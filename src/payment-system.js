@@ -53,7 +53,12 @@ class PayPalPayment extends Payment{
 }
 
 const processPayments = (payments) => {
-
+  return payments.reduce((sum, item) => {
+    const totalSum = sum + item.amount;
+    console.log(item.getDetails());
+    console.log(item.process());
+    return totalSum;
+  }, 0)
 };
 
 module.exports = {

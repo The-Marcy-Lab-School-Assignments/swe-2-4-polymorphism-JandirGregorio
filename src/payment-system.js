@@ -1,10 +1,10 @@
 /* eslint-disable max-classes-per-file */
 
 class Payment {
-  status = 'pending';
   constructor(amount, recipient){
     this.amount = amount;
     this.recipient = recipient;
+    this.status = 'pending';
   }
 
   process() {

@@ -1,4 +1,4 @@
-const { MenuItem, Entree, Dessert, printDescriptions } = require('./restaurant-system');
+const { MenuItem, Entree, Dessert, printDescriptions, Beverage } = require('./restaurant-system');
 const { Payment, CreditCardPayment, PayPalPayment, processPayments } = require('./payment-system');
 
 // ------------------------------------
@@ -10,6 +10,7 @@ const testRestaurant = () => {
     new Entree('Grilled Salmon', 24, 'fish'),
     new Dessert('Chocolate Cake', 8, false),
     new MenuItem('House Salad', 12),
+    new Beverage('Fresh Lemonade', 5, '16oz')
   ];
   printDescriptions(menu);
 };
